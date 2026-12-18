@@ -50,12 +50,20 @@ const { title, updatedAt } = about.data;
       </section>
 
       <!-- Section 3: 看番  (light) -->
-      <section class="fp-section fp-light" id="fp-anime" data-index="2">
-        <div class="fp-bg fp-bg--anime"></div>
+      <section class="fp-section fp-light fp-section--anime" id="fp-anime" data-index="2">
+        <div class="fp-media-bg">
+          <img src="/mai2.webp" alt="" aria-hidden="true" />
+        </div>
         <div class="fp-inner">
-          <span class="fp-icon" aria-hidden="true">📺</span>
-          <h2 class="fp-title">看番</h2>
-          <p class="fp-desc">二次元是第二故乡，剧情党，偏爱催泪向和设定复杂的作品。</p>
+          <div class="fp-split">
+            <img class="fp-portrait" src="/mai1.webp" alt="桜岛麻衣 人物特写" loading="lazy" />
+            <div class="fp-copy">
+              <span class="fp-icon fp-icon--sm" aria-hidden="true">📺</span>
+              <h2 class="fp-title">看番</h2>
+              <p class="fp-desc">二次元是我的第二故乡。剧情党优先，偏爱设定缜密、情绪浓烈的作品，泪腺随时待机。</p>
+              <p class="fp-note">本命角色是《青春猪头少年》系列的「桜岛麻衣」。</p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -80,12 +88,21 @@ const { title, updatedAt } = about.data;
       </section>
 
       <!-- Section 6: 视觉小说  (dark) -->
-      <section class="fp-section fp-dark" id="fp-vn" data-index="5">
-        <div class="fp-bg fp-bg--vn"></div>
+      <section class="fp-section fp-dark fp-section--vn" id="fp-vn" data-index="5">
+        <video class="fp-video-bg" autoplay muted loop playsinline>
+          <source src="/ErewhonOP_1.webm" type="video/webm" />
+        </video>
+        <div class="fp-vn-overlay"></div>
         <div class="fp-inner">
-          <span class="fp-icon" aria-hidden="true">🎮</span>
-          <h2 class="fp-title">视觉小说</h2>
-          <p class="fp-desc">文字 + 画面 + 音乐的组合，是最沉浸的叙事形式。</p>
+          <div class="fp-split fp-split--vn">
+            <img class="fp-cover" src="/erewhon.webp" alt="Erewhon 乌有乡 封面" loading="lazy" />
+            <div class="fp-copy">
+              <span class="fp-icon fp-icon--sm" aria-hidden="true">🎮</span>
+              <h2 class="fp-title">视觉小说</h2>
+              <p class="fp-desc">文字、画面与音乐交织，是最具沉浸感的叙事形式。</p>
+              <p class="fp-note">最钟爱的会社是 Clock Up（钟标社），因为它总在猎奇与深度之间走钢丝。最爱之作：<em>Erewhon —— 乌有乡</em>。</p>
+            </div>
+          </div>
         </div>
       </section>
     </div>

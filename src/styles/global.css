@@ -978,6 +978,13 @@ body:has(.fp-wrap) .site-footer {
   color: var(--daffodil);
 }
 
+/* 看番 & 视觉小说覆盖：左右对齐 */
+.fp-section--anime .fp-inner,
+.fp-section--vn .fp-inner {
+  align-items: stretch;
+  text-align: left;
+}
+
 .fp-icon {
   font-size: clamp(4rem, 10vw, 7rem);
   line-height: 1;
@@ -1220,5 +1227,167 @@ body:has(.fp-wrap) .site-footer {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+/* ============================================================
+   看番板块 / 视觉小说板块 专用样式
+   ============================================================ */
+
+/* 图片背景（mai2 高斯模糊） */
+.fp-media-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.fp-media-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: brightness(0.6);
+  transform: scale(1.03);
+}
+
+/* 视频背景 */
+.fp-video-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+/* 视觉小说暗色遮罩 */
+.fp-vn-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(135deg,
+    rgba(10,5,20,0.75) 0%,
+    rgba(20,10,40,0.6) 50%,
+    rgba(30,0,20,0.72) 100%
+  );
+}
+
+/* 双栏横向布局 */
+.fp-split {
+  display: flex;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  width: 100%;
+  max-width: 900px;
+  text-align: left;
+}
+
+.fp-split--vn {
+  /* 封面偏小，视觉小说不同排版 */
+  align-items: flex-start;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+/* 人物立绘（mai1） */
+.fp-portrait {
+  flex-shrink: 0;
+  width: clamp(160px, 22vw, 300px);
+  border-radius: 1.25rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35), 0 2px 8px rgba(0,0,0,0.2);
+  animation: portrait-float 4s ease-in-out infinite;
+  object-fit: cover;
+}
+
+@keyframes portrait-float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+
+/* 封面图 */
+.fp-cover {
+  flex-shrink: 0;
+  width: clamp(130px, 18vw, 240px);
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.6), 0 2px 12px rgba(120,0,80,0.3);
+}
+
+/* 文字区 */
+.fp-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.fp-copy .fp-icon--sm {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin-bottom: 0;
+}
+
+.fp-copy .fp-title {
+  margin: 0;
+  text-align: left;
+}
+
+.fp-copy .fp-desc {
+  text-align: left;
+  margin: 0;
+}
+
+.fp-note {
+  margin: 0;
+  font-size: clamp(0.82rem, 1.8vw, 0.95rem);
+  line-height: 1.65;
+  text-align: left;
+}
+
+/* 看番板块：浅色主题配色 */
+.fp-section--anime .fp-copy .fp-title,
+.fp-section--anime .fp-copy .fp-desc,
+.fp-section--anime .fp-copy .fp-note {
+  color: #fff;
+}
+.fp-section--anime .fp-copy .fp-icon--sm {
+  /* 保持 emoji 颜色，不覆盖 */
+}
+.fp-section--anime .fp-note em {
+  font-style: normal;
+  color: rgba(255,255,255,0.75);
+}
+
+/* 视觉小说板块：深色主题配色 */
+.fp-section--vn .fp-copy .fp-title {
+  color: #f0e6ff;
+}
+.fp-section--vn .fp-copy .fp-desc {
+  color: rgba(230,210,255,0.85);
+}
+.fp-section--vn .fp-copy .fp-note {
+  color: rgba(210,180,255,0.75);
+}
+.fp-section--vn .fp-note em {
+  font-style: italic;
+  color: #d4aaff;
+}
+
+/* 响应式：小屏竖排 */
+@media (max-width: 600px) {
+  .fp-split {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .fp-split--vn {
+    align-items: center;
+  }
+  .fp-copy .fp-title,
+  .fp-copy .fp-desc,
+  .fp-note {
+    text-align: center !important;
+  }
+  .fp-portrait {
+    width: clamp(120px, 50vw, 200px);
+  }
+  .fp-cover {
+    width: clamp(100px, 40vw, 180px);
   }
 }
