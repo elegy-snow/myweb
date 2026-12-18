@@ -5,10 +5,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 const rawBookmarks = await getCollection('bookmarks');
 
 const sorted = [...rawBookmarks].sort((a, b) => {
-  if (a.data.pinned !== b.data.pinned) {
-    return a.data.pinned ? -1 : 1;
-  }
-
   const orderA = a.data.order ?? Number.MAX_SAFE_INTEGER;
   const orderB = b.data.order ?? Number.MAX_SAFE_INTEGER;
   if (orderA !== orderB) {
@@ -24,18 +20,13 @@ const bookmarks = await Promise.all(
     Content: (await render(entry)).Content,
   })),
 );
-
-const pinnedCount = sorted.filter((entry) => entry.data.pinned).length;
 ---
 
-<BaseLayout title="网页收藏" description="常用网站与工具收藏，点击即可访问。">
+<BaseLayout title="常用网页" description="常用网站与工具收藏，点击即可访问。">
   <div class="container">
     <header class="page-heading">
-      <h1>网页收藏</h1>
+      <h1>常用网页</h1>
       <p>常用网站与工具，点击即可跳转。</p>
-      <p class="page-meta">
-        共 {bookmarks.length} 个收藏{pinnedCount > 0 && ` · ${pinnedCount} 个置顶`}
-      </p>
     </header>
 
     {
@@ -44,7 +35,7 @@ const pinnedCount = sorted.filter((entry) => entry.data.pinned).length;
       ) : (
         <div class="bookmark-grid">
           {bookmarks.map(({ entry, Content }) => {
-            const { name, url, description, category, tags, icon, pinned } = entry.data;
+            const { name, url, description, category, tags, icon } = entry.data;
             const hasNotes = Boolean(entry.body && entry.body.trim().length > 0);
             const initial = name.trim().charAt(0).toUpperCase();
 
@@ -70,7 +61,6 @@ const pinnedCount = sorted.filter((entry) => entry.data.pinned).length;
                     <a href={url} target="_blank" rel="noopener noreferrer">
                       {name}
                     </a>
-                    {pinned && <span class="pin-badge">置顶</span>}
                   </h2>
                 </div>
 

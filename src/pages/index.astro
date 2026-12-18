@@ -19,12 +19,12 @@ const { title, updatedAt } = about.data;
   <div class="fp-wrap" id="fp-wrap">
     <div class="fp-track" id="fp-track">
       <!-- Section 1: Hero 首屏 -->
-      <section class="fp-section fp-light" id="fp-hero" data-index="0">
+      <section class="fp-section fp-light fp-section--hero" id="fp-hero" data-index="0">
         <div class="fp-bg fp-bg--hero"></div>
         <div class="fp-inner">
           <div class="hero-content">
             <h1 class="hero-title">你好，我是 Narcissus_lo</h1>
-            <p class="hero-subtitle">一个夜猫子宅系少年</p>
+            <p class="hero-subtitle">一个夜猫子宅系xnn</p>
             <p class="hero-meta">18 岁 · 陕西西安</p>
             <a href="#fp-anime" class="fp-scroll-hint">向下浏览</a>
           </div>
@@ -58,7 +58,6 @@ const { title, updatedAt } = about.data;
           <div class="fp-split">
             <img class="fp-portrait" src="/mai1.webp" alt="桜岛麻衣 人物特写" loading="lazy" />
             <div class="fp-copy">
-              <span class="fp-icon fp-icon--sm" aria-hidden="true">📺</span>
               <h2 class="fp-title">看番</h2>
               <p class="fp-desc">二次元是我的第二故乡。剧情党优先，偏爱设定缜密、情绪浓烈的作品，泪腺随时待机。</p>
               <p class="fp-note">本命角色是《青春猪头少年》系列的「桜岛麻衣」。</p>
@@ -78,12 +77,21 @@ const { title, updatedAt } = about.data;
       </section>
 
       <!-- Section 5: 夜猫子  (dark) -->
-      <section class="fp-section fp-dark" id="fp-night" data-index="4">
-        <div class="fp-bg fp-bg--night"></div>
+      <section class="fp-section fp-dark fp-section--night" id="fp-night" data-index="4">
+        <div class="fp-media-bg">
+          <img src="/eva.webp" alt="" aria-hidden="true" />
+        </div>
+        <div class="fp-vn-overlay"></div>
         <div class="fp-inner">
-          <span class="fp-icon" aria-hidden="true">🌙</span>
-          <h2 class="fp-title">夜猫子</h2>
-          <p class="fp-desc">深夜才是真正的黄金时间，安静的凌晨最适合做任何喜欢的事。</p>
+          <div class="fp-night-text">
+            <h2 class="fp-night-title">夜晚的忠实追随者</h2>
+            <p class="fp-night-credit">插画作者 神浪よしたか</p>
+          </div>
+          <div class="fp-night-desc">
+            <span class="fp-icon" aria-hidden="true">🌙</span>
+            <h2 class="fp-title">夜猫子</h2>
+            <p class="fp-desc">深夜才是真正的黄金时间，安静的凌晨最适合做任何喜欢的事。</p>
+          </div>
         </div>
       </section>
 

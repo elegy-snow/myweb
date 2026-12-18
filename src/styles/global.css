@@ -707,18 +707,6 @@ a:hover {
   color: var(--accent);
 }
 
-.pin-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.1rem 0.5rem;
-  border-radius: 999px;
-  background: var(--daffodil-soft);
-  border: 1px solid color-mix(in srgb, var(--daffodil) 40%, transparent);
-  color: color-mix(in srgb, var(--sage-600) 80%, var(--daffodil-400));
-  font-size: 0.72rem;
-  font-weight: 600;
-}
-
 .bookmark-desc {
   margin: 0;
   font-size: 0.9rem;
@@ -881,9 +869,12 @@ body:has(.fp-wrap) .site-footer {
   z-index: 0;
 }
 
-/* Hero 背景 */
+/* Hero 背景 - 使用 bg1 图片 */
 .fp-bg--hero {
-  background: linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--daffodil-50) 20%, transparent) 100%);
+  background-image: url('/bg1.webp');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.7;
 }
 
 /* 关于我背景 */
@@ -1006,7 +997,7 @@ body:has(.fp-wrap) .site-footer {
 }
 
 /* Hero 内容 */
-.hero-content {
+.fp-section--hero .hero-content {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1014,41 +1005,47 @@ body:has(.fp-wrap) .site-footer {
   gap: 1rem;
 }
 
-.hero-title {
+.fp-section--hero .hero-title {
   margin: 0;
   font-size: clamp(2rem, 6vw, 4rem);
   font-weight: 800;
   letter-spacing: 0.02em;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.6), 0 0 20px rgba(0,0,0,0.4);
+  color: #fff;
 }
 
-.hero-subtitle {
+.fp-section--hero .hero-subtitle {
   margin: 0;
   font-size: clamp(1.1rem, 3vw, 1.5rem);
-  color: var(--muted);
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0,0,0,0.5);
 }
 
-.hero-meta {
+.fp-section--hero .hero-meta {
   margin: 0;
   font-size: 0.9rem;
-  color: var(--muted);
-  opacity: 0.8;
+  color: rgba(255,255,255,0.9);
+  text-shadow: 0 1px 4px rgba(0,0,0,0.4);
 }
 
 .fp-scroll-hint {
   display: inline-block;
   margin-top: 2rem;
   font-size: 0.85rem;
-  color: var(--muted);
+  color: rgba(255,255,255,0.85);
   text-decoration: none;
-  border: 1px solid var(--border-light);
+  border: 1px solid rgba(255,255,255,0.4);
   padding: 0.5rem 1rem;
   border-radius: 999px;
-  transition: border-color 0.2s, color 0.2s;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+  backdrop-filter: blur(4px);
+  background: rgba(0,0,0,0.15);
 }
 
 .fp-scroll-hint:hover {
   border-color: var(--daffodil);
   color: var(--daffodil);
+  background: rgba(0,0,0,0.25);
 }
 
 /* 关于我面板 */
@@ -1389,5 +1386,110 @@ body:has(.fp-wrap) .site-footer {
   }
   .fp-cover {
     width: clamp(100px, 40vw, 180px);
+  }
+}
+
+/* ============================================================
+   夜猫子板块专用
+   ============================================================ */
+
+/* eva 背景比一般图片更暗一点，遮罩已复用 .fp-vn-overlay */
+.fp-section--night .fp-vn-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 5, 15, 0.70) 0%,
+    rgba(5, 10, 30, 0.55) 60%,
+    rgba(0, 2, 10, 0.68) 100%
+  );
+}
+
+/* 夜猫子板块内容：左侧竖排文字 + 右侧主文案 */
+.fp-section--night .fp-inner {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(2rem, 6vw, 6rem);
+  max-width: 900px;
+  text-align: left;
+}
+
+/* 左侧竖排文字容器 */
+.fp-night-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.fp-night-title {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: clamp(1.5rem, 3.5vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 0 20px rgba(100, 140, 255, 0.5), 0 2px 8px rgba(0,0,0,0.5);
+  margin: 0 0 0.75rem 0;
+  line-height: 1;
+}
+
+.fp-night-credit {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-size: clamp(0.65rem, 1.3vw, 0.78rem);
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.15em;
+  margin: 0;
+  line-height: 1;
+}
+
+/* 右侧主文案 */
+.fp-night-desc {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.fp-night-desc .fp-icon {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1;
+}
+
+.fp-night-desc .fp-title {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  color: #fff;
+}
+
+.fp-night-desc .fp-desc {
+  margin: 0;
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 28rem;
+  line-height: 1.75;
+}
+
+/* 小屏竖排 */
+@media (max-width: 600px) {
+  .fp-section--night .fp-inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .fp-night-title,
+  .fp-night-credit {
+    writing-mode: horizontal-tb;
+    letter-spacing: 0.08em;
+  }
+
+  .fp-night-title {
+    font-size: clamp(1.2rem, 5vw, 1.6rem);
+  }
+
+  .fp-night-desc .fp-desc {
+    text-align: center;
   }
 }
