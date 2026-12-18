@@ -15,39 +15,215 @@ const { Content } = await render(about);
 const { title, updatedAt } = about.data;
 ---
 
-<BaseLayout title={SITE_TITLE}>
-  <div id="about-section" class="container">
-    <!-- 快速信息卡片区 -->
-    <div class="section-grid">
-      <div class="info-card">
-        <div class="card-icon">📺</div>
-        <h3 class="card-title">看番 / 视觉小说</h3>
-        <p class="card-body">二次元重度爱好者，视觉小说沉迷者，剧情向优先，泪腺随时待机。</p>
-      </div>
-      <div class="info-card">
-        <div class="card-icon">🎭</div>
-        <h3 class="card-title">Cosplay</h3>
-        <p class="card-body">热爱将二维角色带入三维世界，从造型到细节都认真对待。</p>
-      </div>
-      <div class="info-card">
-        <div class="card-icon">🌙</div>
-        <h3 class="card-title">夜猫子生活</h3>
-        <p class="card-body">深夜才是真正的黄金时间，安静的凌晨最适合做任何喜欢的事。</p>
-      </div>
+<BaseLayout title={SITE_TITLE} noHero>
+  <div class="fp-wrap" id="fp-wrap">
+    <div class="fp-track" id="fp-track">
+      <!-- Section 1: Hero 首屏 -->
+      <section class="fp-section fp-light" id="fp-hero" data-index="0">
+        <div class="fp-bg fp-bg--hero"></div>
+        <div class="fp-inner">
+          <div class="hero-content">
+            <h1 class="hero-title">你好，我是 Narcissus_lo</h1>
+            <p class="hero-subtitle">一个夜猫子宅系少年</p>
+            <p class="hero-meta">18 岁 · 陕西西安</p>
+            <a href="#fp-anime" class="fp-scroll-hint">向下浏览</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: 关于我 -->
+      <section class="fp-section fp-light" id="fp-about" data-index="1">
+        <div class="fp-bg fp-bg--about"></div>
+        <div class="fp-inner">
+          <div class="about-panel">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.25rem; gap:1rem; flex-wrap:wrap;">
+              <h2 style="margin:0; font-size:1.1rem; font-weight:700; color:var(--text);">
+                <span style="border-bottom:2.5px solid var(--daffodil); padding-bottom:2px;">{title}</span>
+              </h2>
+              {updatedAt && <p class="page-meta">更新于 {updatedAt}</p>}
+            </div>
+            <article class="prose">
+              <Content />
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: 看番  (light) -->
+      <section class="fp-section fp-light" id="fp-anime" data-index="2">
+        <div class="fp-bg fp-bg--anime"></div>
+        <div class="fp-inner">
+          <span class="fp-icon" aria-hidden="true">📺</span>
+          <h2 class="fp-title">看番</h2>
+          <p class="fp-desc">二次元是第二故乡，剧情党，偏爱催泪向和设定复杂的作品。</p>
+        </div>
+      </section>
+
+      <!-- Section 4: Cosplay  (light→dark 过渡) -->
+      <section class="fp-section fp-light" id="fp-cosplay" data-index="3">
+        <div class="fp-bg fp-bg--cosplay"></div>
+        <div class="fp-inner">
+          <span class="fp-icon" aria-hidden="true">🎭</span>
+          <h2 class="fp-title">Cosplay</h2>
+          <p class="fp-desc">热爱将二维角色带入三维世界，从造型到细节都认真对待。</p>
+        </div>
+      </section>
+
+      <!-- Section 5: 夜猫子  (dark) -->
+      <section class="fp-section fp-dark" id="fp-night" data-index="4">
+        <div class="fp-bg fp-bg--night"></div>
+        <div class="fp-inner">
+          <span class="fp-icon" aria-hidden="true">🌙</span>
+          <h2 class="fp-title">夜猫子</h2>
+          <p class="fp-desc">深夜才是真正的黄金时间，安静的凌晨最适合做任何喜欢的事。</p>
+        </div>
+      </section>
+
+      <!-- Section 6: 视觉小说  (dark) -->
+      <section class="fp-section fp-dark" id="fp-vn" data-index="5">
+        <div class="fp-bg fp-bg--vn"></div>
+        <div class="fp-inner">
+          <span class="fp-icon" aria-hidden="true">🎮</span>
+          <h2 class="fp-title">视觉小说</h2>
+          <p class="fp-desc">文字 + 画面 + 音乐的组合，是最沉浸的叙事形式。</p>
+        </div>
+      </section>
     </div>
 
-    <!-- 详细介绍 -->
-    <div style="padding: 0.5rem 0 0.5rem;">
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.25rem; gap:1rem; flex-wrap:wrap;">
-        <h2 style="margin:0; font-size:1.1rem; font-weight:700; color:var(--text);">
-          <span style="border-bottom:2.5px solid var(--daffodil); padding-bottom:2px;">{title}</span>
-        </h2>
-        {updatedAt && <p class="page-meta">更新于 {updatedAt}</p>}
-      </div>
+    <!-- 侧边指示点 -->
+    <nav class="fp-dots" aria-label="章节导航">
+      <button class="fp-dot fp-dot--active" data-target="0" aria-label="首屏"></button>
+      <button class="fp-dot" data-target="1" aria-label="关于我"></button>
+      <button class="fp-dot" data-target="2" aria-label="看番"></button>
+      <button class="fp-dot" data-target="3" aria-label="Cosplay"></button>
+      <button class="fp-dot" data-target="4" aria-label="夜猫子"></button>
+      <button class="fp-dot" data-target="5" aria-label="视觉小说"></button>
+    </nav>
 
-      <article class="about-panel prose">
-        <Content />
-      </article>
+    <!-- 滚动提示箭头 -->
+    <div class="fp-arrow" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M7 13l5 5 5-5M7 6l5 5 5-5" transform="rotate(180 12 12)"/>
+      </svg>
     </div>
   </div>
+
+  <script is:global>
+    const wrap = document.getElementById('fp-wrap');
+    const track = document.getElementById('fp-track');
+    const sections = Array.from(document.querySelectorAll('.fp-section'));
+    const dots = Array.from(document.querySelectorAll('.fp-dot'));
+    
+    // 设置 track 高度（section 数 × 100vh）
+    track.style.setProperty('--fp-section-count', sections.length);
+    
+    let currentPage = 0;
+    const totalPages = sections.length;
+    const ANIM_DURATION = 950;
+    let animating = false;
+    let wheelCooldown = false;
+    
+    function goTo(page, animate = true) {
+      if (page === currentPage || page < 0 || page >= totalPages) return;
+      if (animating) return;
+      
+      animating = true;
+      currentPage = page;
+      
+      // 更新 currentTheme
+      wrap.dataset.currentTheme = sections[page].classList.contains('fp-dark') ? 'dark' : 'light';
+      
+      // 更新 active dot
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('fp-dot--active', i === page);
+      });
+      
+      // 执行动画（位移 track）
+      const offset = -page * 100;
+      if (animate) {
+        track.style.transition = `transform ${ANIM_DURATION}ms cubic-bezier(0.76,0,0.24,1)`;
+        track.style.transform = `translateY(${offset}vh)`;
+      } else {
+        track.style.transition = 'none';
+        track.style.transform = `translateY(${offset}vh)`;
+      }
+      
+      // 动画结束后清理
+      setTimeout(() => {
+        track.style.transition = 'none';
+        animating = false;
+      }, ANIM_DURATION);
+    }
+    
+    // Wheel 滚动
+    window.addEventListener('wheel', (e) => {
+      if (wheelCooldown || animating) return;
+      
+      const delta = e.deltaY;
+      if (Math.abs(delta) > 40) {
+        wheelCooldown = true;
+        const direction = delta > 0 ? 1 : -1;
+        goTo(currentPage + direction);
+        setTimeout(() => {
+          wheelCooldown = false;
+        }, 400);
+      }
+    }, { passive: false });
+    
+    // 键盘控制
+    window.addEventListener('keydown', (e) => {
+      if (animating) return;
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+        goTo(currentPage + 1);
+      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        goTo(currentPage - 1);
+      }
+    });
+    
+    // 触摸滑动
+    let touchStartY = 0;
+    let touchEndY = 0;
+    
+    wrap.addEventListener('touchstart', (e) => {
+      touchStartY = e.touches[0].clientY;
+    });
+    
+    wrap.addEventListener('touchend', (e) => {
+      touchEndY = e.changedTouches[0].clientY;
+      if (animating) return;
+      const diff = touchStartY - touchEndY;
+      if (Math.abs(diff) > 40) {
+        goTo(currentPage + (diff > 0 ? 1 : -1));
+      }
+    });
+    
+    // Dot 点击
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => goTo(i));
+    });
+    
+    // 初始状态
+    wrap.dataset.currentTheme = sections[0].classList.contains('fp-dark') ? 'dark' : 'light';
+    dots[0].classList.add('fp-dot--active');
+    
+    // Hash 跳转支持
+    window.addEventListener('hashchange', () => {
+      const hash = window.location.hash;
+      if (!hash) return;
+      const target = document.querySelector(hash);
+      if (target) {
+        const index = sections.indexOf(target);
+        if (index !== -1) goTo(index);
+      }
+    });
+    
+    // 初始 hash 检查
+    if (window.location.hash) {
+      const target = document.querySelector(window.location.hash);
+      if (target) {
+        const index = sections.indexOf(target);
+        if (index !== -1) goTo(index, false);
+      }
+    }
+  </script>
 </BaseLayout>
