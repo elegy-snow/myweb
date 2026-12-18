@@ -4,15 +4,45 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_TITLE } from '../config';
 
 const entries = await getCollection('about');
-if (entries.length !== 1) {
-  throw new Error(
-    `基本介绍必须且只能有一个 Markdown 文件，当前找到 ${entries.length} 个。`,
-  );
+const introEntry = entries.find(e => e.data.column === 'intro');
+const hobbiesEntry = entries.find(e => e.data.column === 'hobbies');
+
+if (!introEntry || !hobbiesEntry) {
+  throw new Error('about/ 目录下需要 intro.md 和 hobbies.md 两个文件。');
 }
 
-const about = entries[0];
-const { Content } = await render(about);
-const { title, updatedAt } = about.data;
+const { Content: IntroContent } = await render(introEntry);
+const { Content: HobbiesContent } = await render(hobbiesEntry);
+const { updatedAt } = introEntry.data;
+
+// 番剧弹幕数据
+const allAnime = [
+  '四月是你的谎言','CLANNAD','未闻花名','紫罗兰永恒花园','冰菓','轻音少女',
+  '吹响吧！上低音号','孤独摇滚！','摇曳露营','悠哉日常大王','男子高中生的日常',
+  '田中君总是如此慵懒','干物妹！小埋','珈百璃的堕落','天使降临到了我身边',
+  '小林家的龙女仆','可塑性记忆','龙与虎','樱花庄的宠物女孩',
+  '辉夜大小姐想让我告白','堀与宫村','古见同学有交流障碍症','阿宅的恋爱真难',
+  '月刊少女野崎君','会长是女仆大人','邻座的怪同学','伪恋','五等分的新娘',
+  '我们无法一起学习','租借女友','路人女主的养成方法',
+  '我的青春恋爱物语果然有问题','白色相簿2','中二病也要谈恋爱','花开伊吕波',
+  '只有我不在的街道','昨日之歌','卡罗尔与星期二','佐贺偶像是传奇',
+  '齐木楠雄的灾难','笨女孩','女高中生的虚度日常','别当欧尼酱了！',
+  '恋爱小行星','樱花任务','白箱','赌博默示录','狂赌之渊','超智游戏',
+  '冰上的尤里','狼与辛香料','终将成为你','柑橘味香气','安达与岛村',
+  'LoveLive!','BanG Dream!','别对映像研出手！','DARLING in the FRANXX',
+  '游戏人生','青春猪头','你好世界','碧蓝之海','药物少女的呢喃',
+  '异世界舅舅','我心里危险的东西','败犬女主太多了！','夏洛特',
+  '赛博朋克：边缘性行者','彻夜之歌','莉可丽丝','EVA','蓦然回首',
+  '通往夏天的隧道','School Days','我推的孩子','食梦者','金牌得主',
+];
+
+// 把列表打散分成 3 轨（手机用前两轨）
+function chunk<T>(arr: T[], n: number): T[][] {
+  const out: T[][] = Array.from({ length: n }, () => []);
+  arr.forEach((v, i) => out[i % n].push(v));
+  return out;
+}
+const tracks = chunk(allAnime, 3);
 ---
 
 <BaseLayout title={SITE_TITLE} noHero>
@@ -36,15 +66,21 @@ const { title, updatedAt } = about.data;
         <div class="fp-bg fp-bg--about"></div>
         <div class="fp-inner">
           <div class="about-panel">
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.25rem; gap:1rem; flex-wrap:wrap;">
-              <h2 style="margin:0; font-size:1.1rem; font-weight:700; color:var(--text);">
-                <span style="border-bottom:2.5px solid var(--daffodil); padding-bottom:2px;">{title}</span>
-              </h2>
-              {updatedAt && <p class="page-meta">更新于 {updatedAt}</p>}
+            <div class="about-grid">
+              <div class="about-col intro">
+                <h2 class="about-section-title">关于我</h2>
+                <article class="prose">
+                  <IntroContent />
+                </article>
+              </div>
+              <div class="about-col hobbies">
+                <h2 class="about-section-title">爱好与标签</h2>
+                <article class="prose">
+                  <HobbiesContent />
+                </article>
+              </div>
             </div>
-            <article class="prose">
-              <Content />
-            </article>
+            {updatedAt && <p class="page-meta page-meta--about">更新于 {updatedAt}</p>}
           </div>
         </div>
       </section>
@@ -54,6 +90,20 @@ const { title, updatedAt } = about.data;
         <div class="fp-media-bg">
           <img src="/mai2.webp" alt="" aria-hidden="true" />
         </div>
+
+        <!-- 弹幕层：三轨横向滚动 -->
+        <div class="danmaku" aria-hidden="true">
+          {tracks.map((track, ti) => (
+            <div class={`danmaku-track danmaku-track--${ti}`}>
+              <!-- 两份内容首尾拼接，确保无缝循环 -->
+              <span class="danmaku-inner">
+                {track.map(name => <span class="danmaku-item">{name}</span>)}
+                {track.map(name => <span class="danmaku-item">{name}</span>)}
+              </span>
+            </div>
+          ))}
+        </div>
+
         <div class="fp-inner">
           <div class="fp-split">
             <img class="fp-portrait" src="/mai1.webp" alt="桜岛麻衣 人物特写" loading="lazy" />

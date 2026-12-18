@@ -1051,7 +1051,7 @@ body:has(.fp-wrap) .site-footer {
 
 /* 关于我面板 */
 .about-panel {
-  max-width: 700px;
+  max-width: 880px;
   width: 100%;
   padding: 2rem;
   background: color-mix(in srgb, var(--bg) 90%, var(--daffodil-50) 10%);
@@ -1067,6 +1067,45 @@ body:has(.fp-wrap) .site-footer {
 
 .about-panel .prose {
   text-align: left;
+}
+
+/* 双列布局 */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 2.5rem;
+}
+
+.about-grid .about-col {
+  min-width: 0;
+}
+
+.about-section-title {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.about-section-title::after {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 2.5px;
+  margin-top: 4px;
+  background: var(--daffodil);
+  border-radius: 2px;
+}
+
+.page-meta--about {
+  margin-top: 1.5rem;
+}
+
+@media (max-width: 600px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem 0;
+  }
 }
 
 /* 侧边指示点 */
@@ -1502,5 +1541,94 @@ body:has(.fp-wrap) .site-footer {
 
   .fp-night-desc .fp-desc {
     text-align: center;
+  }
+}
+
+/* ============================================================
+   弹幕层
+   ============================================================ */
+
+.danmaku {
+  position: absolute;
+  inset: 0;
+  z-index: 1;           /* 在 fp-media-bg(0) 上，fp-inner(1) 下 —— 通过堆叠顺序遮盖 */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 2rem 0;
+  pointer-events: none;
+}
+
+/* fp-inner 要盖住弹幕 */
+.fp-section--anime .fp-inner {
+  z-index: 2;
+}
+
+.danmaku-track {
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+/* 奇数轨向右（正常），偶数轨向左 */
+.danmaku-track--0 .danmaku-inner { animation: danmaku-ltr 60s linear infinite; }
+.danmaku-track--1 .danmaku-inner { animation: danmaku-rtl 75s linear infinite; }
+.danmaku-track--2 .danmaku-inner { animation: danmaku-ltr 50s linear infinite; }
+
+.danmaku-inner {
+  display: inline-flex;
+  gap: 0;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+.danmaku-item {
+  display: inline-block;
+  font-size: clamp(0.72rem, 1.6vw, 0.9rem);
+  color: rgba(255, 255, 255, 0.55);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  padding: 0 1.6em;
+  position: relative;
+}
+
+/* 分隔点 */
+.danmaku-item::after {
+  content: '·';
+  position: absolute;
+  right: 0;
+  transform: translateX(50%);
+  opacity: 0.4;
+}
+
+@keyframes danmaku-ltr {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes danmaku-rtl {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+
+/* 手机端：只显示前两轨，降速，字号缩小 */
+@media (max-width: 600px) {
+  .danmaku-track--2 {
+    display: none;
+  }
+  .danmaku-track--0 .danmaku-inner { animation-duration: 80s; }
+  .danmaku-track--1 .danmaku-inner { animation-duration: 100s; }
+  .danmaku-item {
+    font-size: 0.68rem;
+    padding: 0 1.2em;
+  }
+}
+
+/* 减弱动画偏好：停止滚动 */
+@media (prefers-reduced-motion: reduce) {
+  .danmaku-inner {
+    animation: none !important;
   }
 }

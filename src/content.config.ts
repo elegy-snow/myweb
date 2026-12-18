@@ -27,10 +27,10 @@ const sitePathOrUrl = z
   );
 
 const about = defineCollection({
-  loader: glob({ pattern: 'about.md', base: './src/content' }),
+  loader: glob({ pattern: 'about/*.md', base: './src/content' }),
   schema: z.object({
-    title: z.string().trim().min(1).default('基本介绍'),
-    // YAML parses unquoted YYYY-MM-DD dates as Date objects, so normalise both forms.
+    title: z.string().trim().min(1),
+    column: z.enum(['intro', 'hobbies']),
     updatedAt: z
       .coerce
       .date()
