@@ -1,44 +1,111 @@
+/* ============================================================
+   水仙清新 × 淡墨绿  — 个人主页主题
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
-  --bg: #f4f6f9;
-  --surface: #ffffff;
-  --surface-soft: #edf1f6;
-  --text: #17202b;
-  --muted: #5b6676;
-  --border: #dde4ec;
-  --accent: #1a66d6;
-  --accent-strong: #0f4fab;
-  --accent-soft: #e7efff;
-  --button-bg: #1a66d6;
-  --button-bg-hover: #0f4fab;
-  --button-text: #ffffff;
-  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 12px 30px rgba(16, 24, 40, 0.06);
+  /* ——— 核心色板 ——— */
+  /* 水仙嫩黄 */
+  --daffodil-50:  #fefdf0;
+  --daffodil-100: #fdf9d3;
+  --daffodil-200: #faf2a2;
+  --daffodil-300: #f5e55e;
+  --daffodil-400: #edd832;
 
-  --radius: 16px;
+  /* 淡墨绿 */
+  --sage-50:  #f3f8f4;
+  --sage-100: #e3f0e6;
+  --sage-200: #c3e0ca;
+  --sage-300: #8ec29b;
+  --sage-400: #5ca070;
+  --sage-500: #3d7d54;
+  --sage-600: #2a5e3c;
+
+  /* 中性调 */
+  --cream: #fdfcf5;
+  --warm-white: #faf9f2;
+  --parchment: #f1ede1;
+
+  /* ——— 语义变量 ——— */
+  --bg:           var(--cream);
+  --bg-alt:       var(--warm-white);
+  --surface:      #ffffff;
+  --surface-soft: var(--daffodil-50);
+  --surface-green: var(--sage-50);
+
+  --text:         #2c3a2f;
+  --text-soft:    #4a5e4e;
+  --muted:        #7a9480;
+
+  --border:       #d8e8db;
+  --border-light: #e8f2ea;
+
+  --accent:       var(--sage-500);
+  --accent-hover: var(--sage-600);
+  --accent-soft:  var(--sage-100);
+
+  --daffodil:       var(--daffodil-300);
+  --daffodil-soft:  var(--daffodil-100);
+  --daffodil-hover: var(--daffodil-400);
+
+  --button-bg:       var(--sage-500);
+  --button-bg-hover: var(--sage-600);
+  --button-text:     #ffffff;
+
+  --shadow-sm: 0 1px 3px rgba(44, 74, 50, 0.07), 0 4px 12px rgba(44, 74, 50, 0.06);
+  --shadow:    0 2px 8px rgba(44, 74, 50, 0.08), 0 12px 32px rgba(44, 74, 50, 0.08);
+  --shadow-lg: 0 4px 16px rgba(44, 74, 50, 0.1), 0 24px 48px rgba(44, 74, 50, 0.1);
+
+  --radius-sm: 10px;
+  --radius:    16px;
+  --radius-lg: 24px;
+
   --content-width: 1080px;
   --font-sans: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB",
     "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
 }
 
+/* 暗色模式：保持自然感，降低亮度 */
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0f1319;
-    --surface: #171d26;
-    --surface-soft: #212a36;
-    --text: #e7edf5;
-    --muted: #9aa8b9;
-    --border: #2a3543;
-    --accent: #7fb3ff;
-    --accent-strong: #a9ccff;
-    --accent-soft: #1b2c44;
-    --button-bg: #2f6fde;
-    --button-bg-hover: #3d7eeb;
-    --button-text: #ffffff;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.28), 0 16px 36px rgba(0, 0, 0, 0.22);
+    --bg:           #1a2320;
+    --bg-alt:       #1f2b25;
+    --surface:      #243029;
+    --surface-soft: #2a3a2e;
+    --surface-green: #1e2d23;
+
+    --text:         #e8f0e9;
+    --text-soft:    #b8ccbc;
+    --muted:        #7a9a81;
+
+    --border:       #2e4433;
+    --border-light: #263a2c;
+
+    --accent:       #7ec492;
+    --accent-hover: #9ed4ac;
+    --accent-soft:  #1e3326;
+
+    --daffodil:       #e8cc50;
+    --daffodil-soft:  #2a2e18;
+    --daffodil-hover: #f0d660;
+
+    --button-bg:       #4a9460;
+    --button-bg-hover: #5aa870;
+    --button-text:     #ffffff;
+
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.3), 0 4px 12px rgba(0,0,0,0.2);
+    --shadow:    0 2px 8px rgba(0,0,0,0.3), 0 12px 32px rgba(0,0,0,0.25);
+    --shadow-lg: 0 4px 16px rgba(0,0,0,0.35), 0 24px 48px rgba(0,0,0,0.3);
   }
 }
+
+/* ============================================================
+   Reset & Base
+   ============================================================ */
 
 *,
 *::before,
@@ -59,18 +126,20 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  line-height: 1.75;
+  font-weight: 400;
+  line-height: 1.8;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 a {
   color: var(--accent);
-  text-underline-offset: 0.18em;
+  text-underline-offset: 0.2em;
+  transition: color 0.15s ease;
 }
 
 a:hover {
-  color: var(--accent-strong);
+  color: var(--accent-hover);
 }
 
 :focus-visible {
@@ -80,9 +149,13 @@ a:hover {
 }
 
 ::selection {
-  background: var(--accent-soft);
+  background: var(--daffodil-soft);
   color: var(--text);
 }
+
+/* ============================================================
+   Skip Link
+   ============================================================ */
 
 .skip-link {
   position: absolute;
@@ -90,7 +163,7 @@ a:hover {
   left: 1rem;
   z-index: 100;
   padding: 0.55rem 0.9rem;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   border: 1px solid var(--border);
   color: var(--text);
@@ -101,26 +174,33 @@ a:hover {
   top: 0.75rem;
 }
 
+/* ============================================================
+   Layout
+   ============================================================ */
+
 .container {
   width: 100%;
   max-width: var(--content-width);
   margin-inline: auto;
-  padding-inline: 1.25rem;
+  padding-inline: 1.5rem;
 }
 
-/* Header */
+/* ============================================================
+   Header
+   ============================================================ */
+
 .site-header {
   position: sticky;
   top: 0;
   z-index: 20;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-light);
   background: var(--bg);
 }
 
-@supports (backdrop-filter: blur(12px)) {
+@supports (backdrop-filter: blur(16px)) {
   .site-header {
-    background: color-mix(in srgb, var(--bg) 86%, transparent);
-    backdrop-filter: blur(12px);
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(16px) saturate(1.4);
   }
 }
 
@@ -130,19 +210,36 @@ a:hover {
   justify-content: space-between;
   gap: 0.75rem 1rem;
   flex-wrap: wrap;
-  padding-block: 0.8rem;
+  padding-block: 0.9rem;
 }
 
 .brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   color: var(--text);
-  font-size: 1.02rem;
+  font-size: 1.05rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   text-decoration: none;
+  transition: opacity 0.15s ease;
 }
 
 .brand:hover {
   color: var(--text);
+  opacity: 0.8;
+}
+
+/* 品牌前的小装饰点 */
+.brand::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--daffodil);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--daffodil) 30%, transparent);
+  flex-shrink: 0;
 }
 
 .site-nav {
@@ -152,17 +249,18 @@ a:hover {
 }
 
 .site-nav a {
-  padding: 0.42rem 0.85rem;
+  padding: 0.4rem 0.9rem;
   border-radius: 999px;
   color: var(--muted);
-  font-size: 0.94rem;
+  font-size: 0.93rem;
+  font-weight: 500;
   text-decoration: none;
   transition: background-color 0.16s ease, color 0.16s ease;
 }
 
 .site-nav a:hover {
-  background: var(--surface);
-  color: var(--text);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .site-nav a[aria-current="page"] {
@@ -171,173 +269,397 @@ a:hover {
   font-weight: 600;
 }
 
-/* Main layout */
-.site-main {
-  flex: 1;
-  padding: 2.75rem 0 4.5rem;
+/* ============================================================
+   Hero Banner（欢迎横幅）
+   ============================================================ */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 4.5rem 0 3.5rem;
+  background: linear-gradient(
+    135deg,
+    var(--daffodil-100) 0%,
+    var(--daffodil-50) 40%,
+    var(--sage-50) 70%,
+    var(--sage-100) 100%
+  );
+  border-bottom: 1px solid var(--border-light);
 }
 
+/* 背景装饰花瓣纹理 */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 15% 50%, color-mix(in srgb, var(--daffodil) 20%, transparent) 0%, transparent 55%),
+    radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--sage-200) 35%, transparent) 0%, transparent 50%),
+    radial-gradient(circle at 60% 90%, color-mix(in srgb, var(--daffodil-200) 15%, transparent) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+/* SVG 水仙花装饰 */
+.hero::after {
+  content: '';
+  position: absolute;
+  right: -60px;
+  bottom: -40px;
+  width: 360px;
+  height: 360px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg opacity='0.12'%3E%3C!-- 花瓣 --%3E%3Cellipse cx='100' cy='60' rx='14' ry='36' fill='%23e8cc50' transform='rotate(0 100 100)'/%3E%3Cellipse cx='100' cy='60' rx='14' ry='36' fill='%23e8cc50' transform='rotate(60 100 100)'/%3E%3Cellipse cx='100' cy='60' rx='14' ry='36' fill='%23e8cc50' transform='rotate(120 100 100)'/%3E%3Cellipse cx='100' cy='60' rx='14' ry='36' fill='%23e8cc50' transform='rotate(180 100 100)'/%3E%3Cellipse cx='100' cy='60' rx='14' ry='36' fill='%23e8cc50' transform='rotate(240 100 100)'/%3E%3Cellipse cx='100' cy='60' rx='14' ry='36' fill='%23e8cc50' transform='rotate(300 100 100)'/%3E%3C!-- 花心 --%3E%3Ccircle cx='100' cy='100' r='16' fill='%23f5a623'/%3E%3Ccircle cx='100' cy='100' r='10' fill='%23e8cc50'/%3E%3C!-- 叶片 --%3E%3Cellipse cx='60' cy='140' rx='8' ry='28' fill='%235ca070' transform='rotate(-30 60 140)'/%3E%3Cellipse cx='140' cy='145' rx='8' ry='26' fill='%235ca070' transform='rotate(25 140 145)'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2rem;
+}
+
+.hero-content {
+  max-width: 640px;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sage-200) 50%, white);
+  border: 1px solid color-mix(in srgb, var(--sage-300) 40%, transparent);
+  color: var(--sage-600);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.hero-eyebrow::before {
+  content: '🌼';
+  font-size: 0.9em;
+}
+
+.hero-title {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.hero-title .accent-green {
+  color: var(--sage-500);
+}
+
+.hero-title .accent-yellow {
+  color: var(--sage-500);
+  position: relative;
+}
+
+.hero-title .accent-yellow::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: color-mix(in srgb, var(--daffodil) 60%, transparent);
+  border-radius: 3px;
+  z-index: -1;
+}
+
+.hero-subtitle {
+  margin: 0 0 1.75rem;
+  font-size: 1.08rem;
+  color: var(--text-soft);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.hero-avatar {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--daffodil-200), var(--sage-200));
+  border: 4px solid white;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.hero-avatar::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px dashed color-mix(in srgb, var(--sage-300) 50%, transparent);
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.3rem;
+  border-radius: 999px;
+  font-size: 0.93rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--button-bg);
+  color: var(--button-text);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--sage-500) 30%, transparent);
+}
+
+.btn-primary:hover {
+  background: var(--button-bg-hover);
+  color: var(--button-text);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--sage-500) 35%, transparent);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent);
+  border: 1.5px solid var(--border);
+}
+
+.btn-outline:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--sage-300);
+  transform: translateY(-1px);
+}
+
+/* ============================================================
+   Section Cards（内容卡片区）
+   ============================================================ */
+
+.section-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+  padding: 2.5rem 0;
+}
+
+.info-card {
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 1.6rem 1.75rem;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.info-card:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+  border-color: var(--sage-200);
+}
+
+.card-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-soft);
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+.card-title {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.card-body {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--text-soft);
+  line-height: 1.7;
+}
+
+/* ============================================================
+   About 页：Prose 内容
+   ============================================================ */
+
 .page-heading {
+  padding: 2.5rem 0 1.5rem;
+  border-bottom: 1px solid var(--border-light);
   margin-bottom: 2rem;
 }
 
 .page-heading h1 {
-  margin: 0;
-  font-size: clamp(1.85rem, 4vw, 2.45rem);
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-}
-
-.page-heading > p {
-  margin: 0.75rem 0 0;
-  color: var(--muted);
+  margin: 0 0 0.4rem;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.015em;
 }
 
 .page-meta {
-  margin: 0.65rem 0 0;
+  margin: 0;
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
+/* ——— 大号 Prose（about 页面内容区） ——— */
 .about-panel {
-  padding: clamp(1.4rem, 3.2vw, 2.75rem);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
   background: var(--surface);
-  box-shadow: var(--shadow);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem 2.5rem;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 3rem;
 }
 
-/* Markdown content */
-.prose > :first-child {
-  margin-top: 0;
+.prose {
+  max-width: 68ch;
+  font-size: 1rem;
+  color: var(--text);
+  line-height: 1.85;
 }
 
-.prose > :last-child {
-  margin-bottom: 0;
-}
-
+.prose h1,
 .prose h2,
 .prose h3,
 .prose h4 {
-  margin: 1.8em 0 0.65em;
-  line-height: 1.35;
+  margin: 1.6em 0 0.6em;
+  font-weight: 700;
   letter-spacing: -0.01em;
+  color: var(--text);
+  line-height: 1.3;
 }
 
+.prose h1 { font-size: 1.75rem; }
 .prose h2 {
-  font-size: 1.4rem;
+  font-size: 1.2rem;
+  padding-bottom: 0.4em;
+  border-bottom: 2px solid var(--daffodil-soft);
+  color: var(--sage-600);
 }
+.prose h3 { font-size: 1.05rem; }
 
-.prose h3 {
-  font-size: 1.18rem;
-}
-
-.prose p,
-.prose ul,
-.prose ol,
-.prose blockquote,
-.prose pre,
-.prose table {
-  margin: 0.9em 0;
+.prose p {
+  margin: 0 0 1em;
 }
 
 .prose ul,
 .prose ol {
-  padding-left: 1.35rem;
+  padding-left: 1.5em;
+  margin: 0 0 1em;
 }
 
-.prose li + li {
-  margin-top: 0.35em;
+.prose li {
+  margin-bottom: 0.4em;
+}
+
+.prose li::marker {
+  color: var(--sage-400);
+}
+
+.prose a {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.prose strong {
+  color: var(--text);
+  font-weight: 700;
 }
 
 .prose blockquote {
-  padding: 0.2rem 1rem;
-  border-left: 3px solid var(--accent);
-  color: var(--muted);
-  background: var(--surface-soft);
-  border-radius: 0 10px 10px 0;
-}
-
-.prose img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  margin: 1.25rem 0;
-  border-radius: 10px;
+  margin: 1.2em 0;
+  padding: 0.8em 1.2em;
+  border-left: 3px solid var(--daffodil);
+  background: var(--daffodil-soft);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--text-soft);
+  font-style: italic;
 }
 
 .prose code {
-  padding: 0.14em 0.38em;
-  border-radius: 6px;
-  background: var(--surface-soft);
   font-family: var(--font-mono);
-  font-size: 0.9em;
+  font-size: 0.88em;
+  padding: 0.15em 0.4em;
+  border-radius: 5px;
+  background: var(--surface-green);
+  border: 1px solid var(--border-light);
+  color: var(--sage-600);
 }
 
 .prose pre {
-  overflow-x: auto;
-  padding: 1rem 1.1rem;
-  border-radius: 12px;
+  padding: 1.2em 1.5em;
+  border-radius: var(--radius-sm);
+  background: var(--surface-green);
   border: 1px solid var(--border);
-  background: var(--surface-soft);
+  overflow-x: auto;
 }
 
 .prose pre code {
+  background: none;
+  border: none;
   padding: 0;
-  background: transparent;
 }
 
-.prose hr {
-  margin: 2rem 0;
-  border: 0;
-  border-top: 1px solid var(--border);
-}
+/* ============================================================
+   Bookmarks 页
+   ============================================================ */
 
-.prose table {
-  width: 100%;
-  border-collapse: collapse;
-  overflow-x: auto;
-  display: block;
-}
-
-.prose th,
-.prose td {
-  padding: 0.55rem 0.75rem;
-  border: 1px solid var(--border);
-  text-align: left;
-}
-
-.prose th {
-  background: var(--surface-soft);
-}
-
-.prose--small {
-  font-size: 0.92rem;
-}
-
-/* Bookmarks */
 .bookmark-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.1rem;
+  padding: 1.5rem 0 3rem;
 }
 
 .bookmark-card {
+  background: var(--surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.5rem;
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
-  padding: 1.2rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow: var(--shadow);
-  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  gap: 0.75rem;
+  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
 }
 
 .bookmark-card:hover {
+  box-shadow: var(--shadow);
   transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
-  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 18px 36px rgba(16, 24, 40, 0.1);
+  border-color: var(--sage-200);
 }
 
 .bookmark-head {
@@ -347,28 +669,33 @@ a:hover {
 }
 
 .bookmark-icon {
-  width: 2.5rem;
-  height: 2.5rem;
-  flex: 0 0 auto;
-  border-radius: 11px;
-  border: 1px solid var(--border);
-  background: var(--surface-soft);
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  flex-shrink: 0;
   object-fit: cover;
 }
 
 .bookmark-icon--fallback {
-  display: grid;
-  place-items: center;
-  color: var(--accent);
-  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--daffodil-100), var(--sage-100));
+  border: 1px solid var(--border-light);
+  color: var(--sage-600);
   font-weight: 700;
-  line-height: 1;
+  font-size: 1.1rem;
 }
 
 .bookmark-title {
   margin: 0;
-  font-size: 1.08rem;
-  line-height: 1.45;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
 }
 
 .bookmark-title a {
@@ -381,109 +708,135 @@ a:hover {
 }
 
 .pin-badge {
-  display: inline-block;
-  margin-left: 0.4rem;
-  padding: 0.08rem 0.45rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.5rem;
   border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 0.7rem;
+  background: var(--daffodil-soft);
+  border: 1px solid color-mix(in srgb, var(--daffodil) 40%, transparent);
+  color: color-mix(in srgb, var(--sage-600) 80%, var(--daffodil-400));
+  font-size: 0.72rem;
   font-weight: 600;
-  line-height: 1.5;
-  vertical-align: middle;
 }
 
 .bookmark-desc {
   margin: 0;
-  color: var(--muted);
-  font-size: 0.94rem;
-  line-height: 1.7;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  line-height: 1.6;
+  flex: 1;
 }
 
 .bookmark-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
+  gap: 0.4rem;
 }
 
 .chip {
-  padding: 0.12rem 0.52rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
   border-radius: 999px;
-  background: var(--surface-soft);
+  background: var(--surface-green);
+  border: 1px solid var(--border-light);
   color: var(--muted);
-  font-size: 0.75rem;
-  line-height: 1.55;
+  font-size: 0.78rem;
+  font-weight: 500;
 }
 
 .chip--category {
   background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--sage-300) 50%, transparent);
   color: var(--accent);
-  font-weight: 600;
 }
 
 .bookmark-notes {
-  padding-top: 0.65rem;
-  border-top: 1px solid var(--border);
+  font-size: 0.88rem;
+  color: var(--text-soft);
 }
 
 .bookmark-notes summary {
   cursor: pointer;
-  color: var(--muted);
-  font-size: 0.85rem;
+  color: var(--accent);
+  font-weight: 500;
+  user-select: none;
+  padding: 0.2rem 0;
 }
 
-.bookmark-notes[open] summary {
-  margin-bottom: 0.5rem;
+.bookmark-notes summary:hover {
+  color: var(--accent-hover);
 }
 
 .bookmark-actions {
   margin-top: auto;
-  padding-top: 0.15rem;
 }
 
 .button-link {
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.52rem 0.85rem;
-  border-radius: 10px;
-  background: var(--button-bg);
-  color: var(--button-text);
+  padding: 0.42rem 1rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
   font-size: 0.88rem;
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 0.16s ease, transform 0.16s ease;
+  border: 1px solid color-mix(in srgb, var(--sage-300) 50%, transparent);
+  transition: all 0.16s ease;
 }
 
 .button-link:hover {
-  background: var(--button-bg-hover);
+  background: var(--accent);
   color: var(--button-text);
+  border-color: var(--accent);
+  transform: translateY(-1px);
 }
 
-.button-link:active {
-  transform: translateY(1px);
-}
+/* ============================================================
+   Empty State
+   ============================================================ */
 
 .empty-state {
-  padding: 2rem;
-  border: 1px dashed var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--muted);
   text-align: center;
+  padding: 4rem 1.5rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  background: var(--surface-soft);
+  border-radius: var(--radius);
+  border: 1px dashed var(--border);
+  margin: 1.5rem 0;
 }
 
-.empty-state h1 {
-  margin: 0 0 0.5rem;
-  color: var(--text);
-  font-size: 2.2rem;
+/* ============================================================
+   Prose Small（书签备注）
+   ============================================================ */
+
+.prose--small {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  padding: 0.75rem 0;
 }
 
-/* Footer */
+.prose--small p:last-child {
+  margin-bottom: 0;
+}
+
+/* ============================================================
+   Footer
+   ============================================================ */
+
+.site-main {
+  flex: 1;
+}
+
 .site-footer {
-  border-top: 1px solid var(--border);
+  margin-top: auto;
+  border-top: 1px solid var(--border-light);
   color: var(--muted);
   font-size: 0.86rem;
+  background: color-mix(in srgb, var(--sage-50) 60%, var(--bg));
 }
 
 .footer-inner {
@@ -499,9 +852,32 @@ a:hover {
   margin: 0;
 }
 
+/* 页脚小花装饰 */
+.footer-inner::before {
+  display: none; /* 避免错位，仅作保留 */
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-avatar {
+    display: none;
+  }
+
+  .hero {
+    padding: 3rem 0 2.5rem;
+  }
+}
+
 @media (max-width: 640px) {
   .site-main {
-    padding-top: 2rem;
+    padding-top: 0;
   }
 
   .header-inner {
@@ -516,7 +892,19 @@ a:hover {
     flex-direction: column;
     align-items: flex-start;
   }
+
+  .about-panel {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .section-grid {
+    grid-template-columns: 1fr;
+  }
 }
+
+/* ============================================================
+   Reduced Motion
+   ============================================================ */
 
 @media (prefers-reduced-motion: reduce) {
   html {

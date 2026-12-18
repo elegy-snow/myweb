@@ -5,9 +5,10 @@ import { NAV_ITEMS, SITE_DESCRIPTION, SITE_TITLE } from '../config';
 interface Props {
   title: string;
   description?: string;
+  noHero?: boolean;
 }
 
-const { title, description = SITE_DESCRIPTION } = Astro.props;
+const { title, description = SITE_DESCRIPTION, noHero = false } = Astro.props;
 const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
 const pathname = Astro.url.pathname;
 const isActive = (href: string) =>
@@ -33,23 +34,73 @@ const year = new Date().getFullYear();
   <body>
     <a class="skip-link" href="#main-content">跳到正文</a>
 
-    <header class="site-header">
-      <div class="container header-inner">
-        <a class="brand" href="/">{SITE_TITLE}</a>
-        <nav class="site-nav" aria-label="主导航">
-          {
-            NAV_ITEMS.map((item) => (
-              <a
-                href={item.href}
-                aria-current={isActive(item.href) ? 'page' : undefined}
-              >
-                {item.label}
+    {title === SITE_TITLE && !noHero ? (
+      <header class="site-header site-header--hero">
+        <div class="container header-inner">
+          <a class="brand" href="/">{SITE_TITLE}</a>
+          <nav class="site-nav" aria-label="主导航">
+            {
+              NAV_ITEMS.map((item) => (
+                <a
+                  href={item.href}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              ))
+            }
+          </nav>
+        </div>
+      </header>
+    ) : (
+      <header class="site-header">
+        <div class="container header-inner">
+          <a class="brand" href="/">{SITE_TITLE}</a>
+          <nav class="site-nav" aria-label="主导航">
+            {
+              NAV_ITEMS.map((item) => (
+                <a
+                  href={item.href}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              ))
+            }
+          </nav>
+        </div>
+      </header>
+    )}
+
+    {title === SITE_TITLE && !noHero ? (
+      <div class="hero">
+        <div class="container hero-inner">
+          <div class="hero-content">
+            <span class="hero-eyebrow">
+              欢迎来到我的个人主页
+            </span>
+            <h1 class="hero-title">
+              你好，我是<span class="accent-green">……</span><br />
+              一名<span class="accent-green">热爱创造</span>的<span class="accent-yellow">开发者</span>。
+            </h1>
+            <p class="hero-subtitle">
+              专注 Web 开发、系统设计与前沿技术探索。这里记录我的学习旅程与项目实践，愿与你共享技术之美。
+            </p>
+            <div class="hero-actions">
+              <a href="#about-section" class="btn btn-primary">
+                了解更多
               </a>
-            ))
-          }
-        </nav>
+              <a href="/bookmarks/" class="btn btn-outline">
+                精选收藏
+              </a>
+            </div>
+          </div>
+          <div class="hero-avatar" aria-label="头像占位">
+            🌿
+          </div>
+        </div>
       </div>
-    </header>
+    ) : null}
 
     <main id="main-content" class="site-main">
       <slot />
@@ -58,7 +109,7 @@ const year = new Date().getFullYear();
     <footer class="site-footer">
       <div class="container footer-inner">
         <p>© {year} {SITE_TITLE}</p>
-        <p>由 Markdown 驱动</p>
+        <p>以自然之色，写代码人生</p>
       </div>
     </footer>
   </body>

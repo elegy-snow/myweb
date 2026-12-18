@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_TITLE } from '../config';
 
 const entries = await getCollection('about');
 if (entries.length !== 1) {
@@ -14,15 +15,39 @@ const { Content } = await render(about);
 const { title, updatedAt } = about.data;
 ---
 
-<BaseLayout title={title}>
-  <div class="container">
-    <header class="page-heading">
-      <h1>{title}</h1>
-      {updatedAt && <p class="page-meta">更新于 {updatedAt}</p>}
-    </header>
+<BaseLayout title={SITE_TITLE}>
+  <div id="about-section" class="container">
+    <!-- 快速信息卡片区 -->
+    <div class="section-grid">
+      <div class="info-card">
+        <div class="card-icon">🌱</div>
+        <h3 class="card-title">正在学习</h3>
+        <p class="card-body">系统架构设计、现代前端工程化、分布式系统等方向，持续更新中……</p>
+      </div>
+      <div class="info-card">
+        <div class="card-icon">🛠️</div>
+        <h3 class="card-title">擅长技术</h3>
+        <p class="card-body">TypeScript · React · Node.js · Python，以及一些你没想到的奇技淫巧。</p>
+      </div>
+      <div class="info-card">
+        <div class="card-icon">✨</div>
+        <h3 class="card-title">兴趣爱好</h3>
+        <p class="card-body">写代码、读技术文章、折腾开源项目，偶尔喜欢在户外找找自然灵感。</p>
+      </div>
+    </div>
 
-    <article class="about-panel prose">
-      <Content />
-    </article>
+    <!-- 详细介绍 -->
+    <div style="padding: 0.5rem 0 0.5rem;">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.25rem; gap:1rem; flex-wrap:wrap;">
+        <h2 style="margin:0; font-size:1.1rem; font-weight:700; color:var(--text);">
+          <span style="border-bottom:2.5px solid var(--daffodil); padding-bottom:2px;">{title}</span>
+        </h2>
+        {updatedAt && <p class="page-meta">更新于 {updatedAt}</p>}
+      </div>
+
+      <article class="about-panel prose">
+        <Content />
+      </article>
+    </div>
   </div>
 </BaseLayout>
