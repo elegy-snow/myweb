@@ -1,0 +1,115 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const rawBookmarks = await getCollection('bookmarks');
+
+const sorted = [...rawBookmarks].sort((a, b) => {
+  if (a.data.pinned !== b.data.pinned) {
+    return a.data.pinned ? -1 : 1;
+  }
+
+  const orderA = a.data.order ?? Number.MAX_SAFE_INTEGER;
+  const orderB = b.data.order ?? Number.MAX_SAFE_INTEGER;
+  if (orderA !== orderB) {
+    return orderA - orderB;
+  }
+
+  return a.data.name.localeCompare(b.data.name, 'zh-CN');
+});
+
+const bookmarks = await Promise.all(
+  sorted.map(async (entry) => ({
+    entry,
+    Content: (await render(entry)).Content,
+  })),
+);
+
+const pinnedCount = sorted.filter((entry) => entry.data.pinned).length;
+---
+
+<BaseLayout title="网页收藏" description="常用网站与工具收藏，点击即可访问。">
+  <div class="container">
+    <header class="page-heading">
+      <h1>网页收藏</h1>
+      <p>常用网站与工具，点击即可跳转。</p>
+      <p class="page-meta">
+        共 {bookmarks.length} 个收藏{pinnedCount > 0 && ` · ${pinnedCount} 个置顶`}
+      </p>
+    </header>
+
+    {
+      bookmarks.length === 0 ? (
+        <p class="empty-state">还没有收藏内容，请在 src/content/bookmarks/ 下新增 Markdown 文件。</p>
+      ) : (
+        <div class="bookmark-grid">
+          {bookmarks.map(({ entry, Content }) => {
+            const { name, url, description, category, tags, icon, pinned } = entry.data;
+            const hasNotes = Boolean(entry.body && entry.body.trim().length > 0);
+            const initial = name.trim().charAt(0).toUpperCase();
+
+            return (
+              <article class="bookmark-card" data-bookmark={entry.id}>
+                <div class="bookmark-head">
+                  {icon ? (
+                    <img
+                      class="bookmark-icon"
+                      src={icon}
+                      alt=""
+                      width="40"
+                      height="40"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    <span class="bookmark-icon bookmark-icon--fallback" aria-hidden="true">
+                      {initial}
+                    </span>
+                  )}
+                  <h2 class="bookmark-title">
+                    <a href={url} target="_blank" rel="noopener noreferrer">
+                      {name}
+                    </a>
+                    {pinned && <span class="pin-badge">置顶</span>}
+                  </h2>
+                </div>
+
+                <p class="bookmark-desc">{description}</p>
+
+                {(category || tags.length > 0) && (
+                  <div class="bookmark-meta">
+                    {category && <span class="chip chip--category">{category}</span>}
+                    {tags.map((tag) => (
+                      <span class="chip">{tag}</span>
+                    ))}
+                  </div>
+                )}
+
+                {hasNotes && (
+                  <details class="bookmark-notes">
+                    <summary>补充说明</summary>
+                    <div class="prose prose--small">
+                      <Content />
+                    </div>
+                  </details>
+                )}
+
+                <div class="bookmark-actions">
+                  <a
+                    class="button-link"
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`访问 ${name}（在新标签页打开）`}
+                  >
+                    访问网站 <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )
+    }
+  </div>
+</BaseLayout>

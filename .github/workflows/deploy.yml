@@ -1,0 +1,164 @@
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check
+        run: npm run check
+
+      - name: Build
+        run: npm run build
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: site-dist
+          path: dist
+          if-no-files-found: error
+          retention-days: 3
+
+  deploy:
+    name: Deploy to Hong Kong server
+    needs: build
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency:
+      group: production-deployment
+      cancel-in-progress: false
+    env:
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+      DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+      DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+      SITE_URL: ${{ vars.SITE_URL }}
+    steps:
+      - name: Check deployment configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in DEPLOY_HOST DEPLOY_USER DEPLOY_SSH_KEY DEPLOY_KNOWN_HOSTS SITE_URL; do
+            if [ -z "${!name:-}" ]; then
+              echo "::error::Missing deployment setting: $name"
+              exit 1
+            fi
+          done
+          case "$SITE_URL" in
+            https://*) ;;
+            *)
+              echo "::error::SITE_URL must start with https://"
+              exit 1
+              ;;
+          esac
+
+      - name: Download build artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: site-dist
+          path: dist
+
+      - name: Upload release and activate
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          SSH_KEY="$HOME/.ssh/deploy_key"
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$DEPLOY_SSH_KEY" > "$SSH_KEY"
+          chmod 600 "$SSH_KEY"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          chmod 600 "$HOME/.ssh/known_hosts"
+
+          SSH_OPTS="-i $SSH_KEY -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts"
+          REMOTE="$DEPLOY_USER@$DEPLOY_HOST"
+          RELEASE="$(date -u +%Y%m%d-%H%M%S)-${GITHUB_SHA::7}"
+
+          ssh $SSH_OPTS "$REMOTE" "mkdir -p /srv/myweb/releases/$RELEASE"
+          rsync -az --delete --exclude 'media/' -e "ssh $SSH_OPTS" dist/ "$REMOTE:/srv/myweb/releases/$RELEASE/"
+
+          ssh $SSH_OPTS "$REMOTE" "RELEASE='$RELEASE' SITE_URL='$SITE_URL' bash -s" <<'REMOTE_SCRIPT'
+          set -euo pipefail
+
+          ROOT=/srv/myweb
+          TARGET="$ROOT/releases/$RELEASE"
+          CURRENT="$ROOT/current"
+          NEXT="$ROOT/current.next"
+
+          if [ ! -f "$TARGET/index.html" ]; then
+            echo "Release $RELEASE is missing index.html" >&2
+            exit 1
+          fi
+
+          PREVIOUS=""
+          if [ -L "$CURRENT" ]; then
+            PREVIOUS="$(readlink -f "$CURRENT" || true)"
+          fi
+
+          ln -sfn "releases/$RELEASE" "$NEXT"
+          mv -Tf "$NEXT" "$CURRENT"
+
+          BASE_URL="${SITE_URL%/}"
+
+          check_url() {
+            local url="$1"
+            local attempt
+            for attempt in 1 2 3 4 5; do
+              if curl --fail --silent --show-error --location --max-time 15 "$url" > /dev/null; then
+                return 0
+              fi
+              sleep 2
+            done
+            return 1
+          }
+
+          if ! check_url "$BASE_URL/" || ! check_url "$BASE_URL/bookmarks/"; then
+            echo "Health check failed for release $RELEASE" >&2
+            if [ -n "$PREVIOUS" ] && [ -d "$PREVIOUS" ]; then
+              echo "Rolling back to $PREVIOUS" >&2
+              ln -sfn "$PREVIOUS" "$NEXT"
+              mv -Tf "$NEXT" "$CURRENT"
+            else
+              echo "No previous release available for rollback" >&2
+            fi
+            exit 1
+          fi
+
+          CURRENT_REAL="$(readlink -f "$CURRENT")"
+          INDEX=0
+          while IFS= read -r DIR; do
+            INDEX=$((INDEX + 1))
+            if [ "$INDEX" -le 5 ]; then
+              continue
+            fi
+            if [ "$(readlink -f "$DIR")" != "$CURRENT_REAL" ]; then
+              rm -rf -- "$DIR"
+            fi
+          done < <(find "$ROOT/releases" -mindepth 1 -maxdepth 1 -type d -printf '%T@ %p\n' | sort -rn | cut -d' ' -f2-)
+
+          echo "Release $RELEASE is live at $BASE_URL"
+          REMOTE_SCRIPT

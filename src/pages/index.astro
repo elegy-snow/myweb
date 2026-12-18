@@ -1,0 +1,28 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const entries = await getCollection('about');
+if (entries.length !== 1) {
+  throw new Error(
+    `基本介绍必须且只能有一个 Markdown 文件，当前找到 ${entries.length} 个。`,
+  );
+}
+
+const about = entries[0];
+const { Content } = await render(about);
+const { title, updatedAt } = about.data;
+---
+
+<BaseLayout title={title}>
+  <div class="container">
+    <header class="page-heading">
+      <h1>{title}</h1>
+      {updatedAt && <p class="page-meta">更新于 {updatedAt}</p>}
+    </header>
+
+    <article class="about-panel prose">
+      <Content />
+    </article>
+  </div>
+</BaseLayout>
