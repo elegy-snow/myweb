@@ -32,7 +32,7 @@ const { title, updatedAt } = about.data;
       </section>
 
       <!-- Section 2: 关于我 -->
-      <section class="fp-section fp-light" id="fp-about" data-index="1">
+      <section class="fp-section fp-light fp-section--about" id="fp-about" data-index="1">
         <div class="fp-bg fp-bg--about"></div>
         <div class="fp-inner">
           <div class="about-panel">
@@ -66,18 +66,8 @@ const { title, updatedAt } = about.data;
         </div>
       </section>
 
-      <!-- Section 4: Cosplay  (light→dark 过渡) -->
-      <section class="fp-section fp-light" id="fp-cosplay" data-index="3">
-        <div class="fp-bg fp-bg--cosplay"></div>
-        <div class="fp-inner">
-          <span class="fp-icon" aria-hidden="true">🎭</span>
-          <h2 class="fp-title">Cosplay</h2>
-          <p class="fp-desc">热爱将二维角色带入三维世界，从造型到细节都认真对待。</p>
-        </div>
-      </section>
-
-      <!-- Section 5: 夜猫子  (dark) -->
-      <section class="fp-section fp-dark fp-section--night" id="fp-night" data-index="4">
+      <!-- Section 4: 夜猫子  (dark) -->
+      <section class="fp-section fp-dark fp-section--night" id="fp-night" data-index="3">
         <div class="fp-media-bg">
           <img src="/eva.webp" alt="" aria-hidden="true" />
         </div>
@@ -95,8 +85,8 @@ const { title, updatedAt } = about.data;
         </div>
       </section>
 
-      <!-- Section 6: 视觉小说  (dark) -->
-      <section class="fp-section fp-dark fp-section--vn" id="fp-vn" data-index="5">
+      <!-- Section 5: 视觉小说  (dark) -->
+      <section class="fp-section fp-dark fp-section--vn" id="fp-vn" data-index="4">
         <video class="fp-video-bg" autoplay muted loop playsinline>
           <source src="/ErewhonOP_1.webm" type="video/webm" />
         </video>
@@ -120,9 +110,8 @@ const { title, updatedAt } = about.data;
       <button class="fp-dot fp-dot--active" data-target="0" aria-label="首屏"></button>
       <button class="fp-dot" data-target="1" aria-label="关于我"></button>
       <button class="fp-dot" data-target="2" aria-label="看番"></button>
-      <button class="fp-dot" data-target="3" aria-label="Cosplay"></button>
-      <button class="fp-dot" data-target="4" aria-label="夜猫子"></button>
-      <button class="fp-dot" data-target="5" aria-label="视觉小说"></button>
+      <button class="fp-dot" data-target="3" aria-label="夜猫子"></button>
+      <button class="fp-dot" data-target="4" aria-label="视觉小说"></button>
     </nav>
 
     <!-- 滚动提示箭头 -->
@@ -136,6 +125,7 @@ const { title, updatedAt } = about.data;
   <script is:inline>
     const wrap = document.getElementById('fp-wrap');
     const track = document.getElementById('fp-track');
+    const header = document.querySelector('.site-header');
     const sections = Array.from(document.querySelectorAll('.fp-section'));
     const dots = Array.from(document.querySelectorAll('.fp-dot'));
     
@@ -147,6 +137,21 @@ const { title, updatedAt } = about.data;
     const ANIM_DURATION = 950;
     let animating = false;
     let wheelCooldown = false;
+
+    function updateHeader(page) {
+      if (!header) return;
+      if (page === 0) {
+        header.style.transition = 'transform 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.4s';
+        header.style.transform = 'translateY(0)';
+        header.style.opacity = '1';
+        header.style.pointerEvents = '';
+      } else {
+        header.style.transition = 'transform 0.4s cubic-bezier(0.4,0,0.2,1), opacity 0.4s';
+        header.style.transform = 'translateY(-100%)';
+        header.style.opacity = '0';
+        header.style.pointerEvents = 'none';
+      }
+    }
     
     function goTo(page, animate = true) {
       if (page === currentPage || page < 0 || page >= totalPages) return;
@@ -162,6 +167,9 @@ const { title, updatedAt } = about.data;
       dots.forEach((dot, i) => {
         dot.classList.toggle('fp-dot--active', i === page);
       });
+
+      // 导航栏显隐
+      updateHeader(page);
       
       // 执行动画（位移 track）
       const offset = -page * 100;
@@ -230,6 +238,7 @@ const { title, updatedAt } = about.data;
     // 初始状态
     wrap.dataset.currentTheme = sections[0].classList.contains('fp-dark') ? 'dark' : 'light';
     dots[0].classList.add('fp-dot--active');
+    updateHeader(0);
     
     // Hash 跳转支持
     window.addEventListener('hashchange', () => {
